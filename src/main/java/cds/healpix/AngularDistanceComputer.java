@@ -99,17 +99,17 @@ abstract class AngularDistanceComputer {
         @Override
         protected double cos(double x) {
           // assert !Double.isFinite(x) || x < 1e-4 : x;
-          return x < 1e-4 ? TaylorSeries.cosO2(x) : Math.cos(x);
+          return Math.abs(x) < 1e-4 ? TaylorSeries.cosO2(x) : Math.cos(x);
         }
         @Override
         protected double sin(double x) {
           // assert !Double.isFinite(x) || x < 1e-4 : x;
-          return x < 1e-4 ? TaylorSeries.sinO3(x) : Math.sin(x);
+          return Math.abs(x) < 1e-4 ? TaylorSeries.sinO3(x) : Math.sin(x);
         }
         @Override
         protected double asin(double x) {
           // assert !Double.isFinite(x) || x < 1e-4 : x;
-          return x < 1e-4 ? TaylorSeries.asinO3(x) : Math.asin(x);
+          return Math.abs(x) < 1e-4 ? TaylorSeries.asinO3(x) : Math.asin(x);
         }
       };
     } else if (angleScaleInRad <= 1e-3) { // ~ 3.4 arcmin 
@@ -117,17 +117,17 @@ abstract class AngularDistanceComputer {
         @Override
         protected double cos(double x) {
           // assert !Double.isFinite(x) || x < 1e-2 : x;
-          return x < 1e-2 ?TaylorSeries.cosO4(x) : Math.cos(x);
+          return Math.abs(x) < 1e-2 ? TaylorSeries.cosO4(x) : Math.cos(x);
         }
         @Override
         protected double sin(double x) {
           // assert !Double.isFinite(x) || x < 1e-2 : x;
-          return x < 1e-2 ? TaylorSeries.sinO5(x) : Math.sin(x);
+          return Math.abs(x) < 1e-2 ? TaylorSeries.sinO5(x) : Math.sin(x);
         }
         @Override
         protected double asin(double x) {
           // assert !Double.isFinite(x) || x < 1e-2 : x;
-          return x < 1e-2 ? TaylorSeries.asinO5(x) : Math.asin(x);
+          return Math.abs(x) < 1e-2 ? TaylorSeries.asinO5(x) : Math.asin(x);
         }
       };
     } else if (angleScaleInRad <= 1e-2) { // ~ 34 arcmin 
@@ -135,17 +135,17 @@ abstract class AngularDistanceComputer {
         @Override
         protected double cos(double x) {
           // assert !Double.isFinite(x) || x < 0.5e-1: x;
-          return x < 0.5e-1 ? TaylorSeries.cosO6(x) : Math.cos(x);
+          return Math.abs(x) < 0.5e-1 ? TaylorSeries.cosO6(x) : Math.cos(x);
         }
         @Override
         protected double sin(double x) {
           // assert !Double.isFinite(x) || x < 0.5e-1 : x;
-          return x < 0.5e-1 ? TaylorSeries.sinO7(x) : Math.sin(x);
+          return Math.abs(x) < 0.5e-1 ? TaylorSeries.sinO7(x) : Math.sin(x);
         }
         @Override
         protected double asin(double x) {
           // assert !Double.isFinite(x) || x < 0.5e-1 : x;
-          return x < 0.5e-1 ? TaylorSeries.asinO7(x) : Math.asin(x);
+          return Math.abs(x) < 0.5e-1 ? TaylorSeries.asinO7(x) : Math.asin(x);
         }
       };
     } else {
